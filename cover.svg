@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">دوامي — الحضور والانصراف</title>
+  <desc id="description">غلاف لتطبيق دوامي للحضور والانصراف، بواجهة خضراء وبطاقة وقت يومية.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#103c2d"/>
+      <stop offset="1" stop-color="#206b50"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#09291e" flood-opacity=".2"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f5f7f4"/>
+  <rect x="48" y="48" width="1504" height="804" rx="48" fill="url(#background)"/>
+  <circle cx="1450" cy="170" r="220" fill="#ffffff" opacity=".045"/>
+  <circle cx="170" cy="780" r="260" fill="#a8d7b6" opacity=".08"/>
+
+  <g filter="url(#shadow)">
+    <rect x="126" y="170" width="590" height="560" rx="34" fill="#ffffff"/>
+    <rect x="164" y="208" width="514" height="92" rx="22" fill="#164f3c"/>
+    <rect x="184" y="226" width="56" height="56" rx="15" fill="#e9f2ed"/>
+    <circle cx="212" cy="254" r="18" fill="none" stroke="#164f3c" stroke-width="4"/>
+    <path d="M212 242v13l9 6" fill="none" stroke="#164f3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="646" y="248" text-anchor="start" fill="#ffffff" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="700" direction="rtl">دوامي</text>
+    <text x="646" y="278" text-anchor="start" fill="#e1ece5" font-family="Tahoma, Arial, sans-serif" font-size="16" direction="rtl">الحضور والانصراف</text>
+
+    <text x="644" y="360" text-anchor="start" fill="#748078" font-family="Tahoma, Arial, sans-serif" font-size="20" direction="rtl">ملخص اليوم</text>
+    <text x="644" y="420" text-anchor="start" fill="#1d2b24" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="rtl">حضور الموظفين</text>
+
+    <rect x="164" y="456" width="514" height="106" rx="22" fill="#e9f2ed"/>
+    <circle cx="224" cy="509" r="26" fill="#164f3c"/>
+    <path d="M214 509l7 7 14-16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="638" y="500" text-anchor="start" fill="#748078" font-family="Tahoma, Arial, sans-serif" font-size="17" direction="rtl">تسجيل الحضور</text>
+    <text x="638" y="535" text-anchor="start" fill="#164f3c" font-family="Tahoma, Arial, sans-serif" font-size="27" font-weight="700" direction="rtl">سريع وواضح</text>
+
+    <rect x="164" y="586" width="514" height="98" rx="22" fill="#f5f7f4"/>
+    <rect x="190" y="610" width="74" height="50" rx="14" fill="#164f3c"/>
+    <text x="227" y="643" text-anchor="middle" fill="#ffffff" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700">09:00</text>
+    <text x="638" y="625" text-anchor="start" fill="#748078" font-family="Tahoma, Arial, sans-serif" font-size="17" direction="rtl">مناوبة الموظف</text>
+    <text x="638" y="658" text-anchor="start" fill="#1d2b24" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="700" direction="rtl">سجلات محفوظة محلياً</text>
+  </g>
+
+  <g font-family="Tahoma, Arial, sans-serif" direction="rtl">
+    <rect x="846" y="222" width="164" height="54" rx="27" fill="#ffffff" opacity=".14"/>
+    <circle cx="978" cy="249" r="7" fill="#a8d7b6"/>
+    <text x="954" y="257" text-anchor="start" fill="#ffffff" font-size="18">يعمل دون اتصال</text>
+
+    <text x="1430" y="410" text-anchor="start" fill="#ffffff" font-size="112" font-weight="700">دوامي</text>
+    <text x="1432" y="486" text-anchor="start" fill="#e1ece5" font-size="42">الحضور والانصراف</text>
+    <path d="M1202 526h230" stroke="#a8d7b6" stroke-width="5" stroke-linecap="round"/>
+    <text x="1432" y="594" text-anchor="start" fill="#ffffff" font-size="30">إدارة يوم العمل ببساطة</text>
+    <text x="1432" y="648" text-anchor="start" fill="#e1ece5" font-size="23">حضور الموظفين، المناوبات، والتقارير</text>
+  </g>
+
+  <text x="1432" y="786" text-anchor="start" fill="#e1ece5" font-family="Tahoma, Arial, sans-serif" font-size="19" direction="rtl">بياناتك محفوظة على جهازك</text>
+</svg>
