@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164f3c">
+  <meta name="description" content="تطبيق الحضور والانصراف للموظفين، يعمل دون اتصال بالإنترنت.">
+  <title>دوامي | الحضور والانصراف</title>
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="icon-192.png" alt="">
+      <div>
+        <h1>دوامي</h1>
+        <p>الحضور والانصراف</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="connection"><i id="connectionDot"></i><span id="connectionText">يعمل دون اتصال</span></span>
+      <button class="admin-button" id="adminButton" type="button">الإدارة</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="clock-card" aria-label="الوقت الحالي">
+      <p class="eyebrow">أهلاً بك</p>
+      <p class="clock" id="clock">--:--</p>
+      <p class="today" id="today">---</p>
+    </section>
+
+    <section class="checkin-card" aria-labelledby="checkinTitle">
+      <div class="card-heading">
+        <div class="step-badge" aria-hidden="true">1</div>
+        <div>
+          <h2 id="checkinTitle">سجّل حضورك</h2>
+          <p>أدخل الرقم السري الخاص بك</p>
+        </div>
+      </div>
+
+      <div class="pin-display" id="pinDisplay" aria-label="الرقم السري" aria-live="polite">
+        <span class="pin-placeholder">••••</span>
+      </div>
+
+      <div class="keypad" id="keypad" aria-label="لوحة الأرقام">
+        <button type="button" data-key="1" aria-label="1">1</button>
+        <button type="button" data-key="2" aria-label="2">2</button>
+        <button type="button" data-key="3" aria-label="3">3</button>
+        <button type="button" data-key="4" aria-label="4">4</button>
+        <button type="button" data-key="5" aria-label="5">5</button>
+        <button type="button" data-key="6" aria-label="6">6</button>
+        <button type="button" data-key="7" aria-label="7">7</button>
+        <button type="button" data-key="8" aria-label="8">8</button>
+        <button type="button" data-key="9" aria-label="9">9</button>
+        <button class="key-action" type="button" data-key="clear">مسح</button>
+        <button type="button" data-key="0" aria-label="0">0</button>
+        <button class="key-action" type="button" data-key="backspace" aria-label="حذف آخر رقم">⌫</button>
+      </div>
+
+      <button class="primary-button verify-button" id="verifyPinButton" type="button">تحقق من الرقم</button>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <div class="staff-confirmation" id="staffConfirmation" hidden>
+        <div class="staff-greeting">
+          <span class="staff-avatar" aria-hidden="true">✓</span>
+          <div>
+            <p>مرحباً</p>
+            <strong id="staffName"></strong>
+          </div>
+        </div>
+        <p class="staff-status" id="staffStatus"></p>
+        <img class="photo-preview" id="photoPreview" alt="معاينة صورة الحضور" hidden>
+        <div class="confirmation-actions">
+          <button class="primary-button" id="recordButton" type="button"></button>
+          <button class="secondary-button" id="cancelButton" type="button">إلغاء</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="privacy-note">سجلات الحضور محفوظة على هذا الجهاز فقط.</p>
+  </main>
+
+  <footer class="app-footer" aria-label="معلومات المطور" dir="ltr">
+    <p class="footer-credit">Dawami developed by Ahmed Hassan</p>
+    <address>
+      <a href="mailto:ahmed.h.shnien@gmail.com">ahmed.h.shnien@gmail.com</a>
+      <a href="tel:+9647811107204">+9647811107204</a>
+    </address>
+  </footer>
+
+  <dialog class="dialog camera-dialog" id="cameraDialog" aria-labelledby="cameraTitle">
+    <div class="dialog-top">
+      <div>
+        <p class="eyebrow">صورة مطلوبة لتسجيل الحركة</p>
+        <h2 id="cameraTitle">التقط صورة شخصية</h2>
+      </div>
+    </div>
+    <p class="form-hint">تُحفظ الصورة على هذا الجهاز مع الحركة، ويمكن للإدارة مراجعتها من التقرير.</p>
+    <div class="camera-frame">
+      <video id="cameraVideo" autoplay muted playsinline aria-label="معاينة الكاميرا الأمامية"></video>
+    </div>
+    <p class="form-error" id="cameraError" role="alert"></p>
+    <div class="confirmation-actions">
+      <button class="primary-button" id="capturePhotoButton" type="button" disabled>التقاط الصورة</button>
+      <button class="secondary-button" id="cancelCameraButton" type="button">إلغاء</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="activationDialog" aria-labelledby="activationTitle">
+    <div class="dialog-heading">
+      <div class="step-badge" aria-hidden="true">✓</div>
+      <div>
+        <h2 id="activationTitle">تفعيل التطبيق</h2>
+        <p>أدخل رقم التسلسل الذي استلمته لتفعيل التطبيق على هذا الجهاز.</p>
+      </div>
+    </div>
+    <form id="activationForm" class="form-stack">
+      <label>رقم التسلسل
+        <input name="serial" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" required>
+      </label>
+      <p class="form-hint">الصق الرمز كاملاً كما استلمته. يحتاج التفعيل إلى رمز صالح فقط، ولا يتطلب اتصالاً بالإنترنت.</p>
+      <p class="form-error" id="activationError" role="alert"></p>
+      <button class="primary-button" type="submit">تفعيل التطبيق</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="setupDialog" aria-labelledby="setupTitle">
+    <div class="dialog-heading">
+      <div class="step-badge" aria-hidden="true">!</div>
+      <div>
+        <h2 id="setupTitle">إعداد التطبيق</h2>
+        <p>أنشئ رمز إدارة لحماية قائمة الموظفين والتقارير.</p>
+      </div>
+    </div>
+    <form id="setupForm" class="form-stack">
+      <label>رمز الإدارة <input name="adminPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="new-password" required></label>
+      <label>تأكيد رمز الإدارة <input name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="new-password" required></label>
+      <p class="form-hint">استخدم من 6 إلى 8 أرقام. احتفظ بالرمز؛ لا توجد خدمة استعادة لأن التطبيق يعمل دون اتصال.</p>
+      <p class="form-error" id="setupError" role="alert"></p>
+      <button class="primary-button" type="submit">حفظ رمز الإدارة</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog admin-dialog" id="adminDialog" aria-labelledby="adminTitle">
+    <div class="dialog-top">
+      <div>
+        <p class="eyebrow">إعدادات الجهاز</p>
+        <h2 id="adminTitle">إدارة الحضور</h2>
+      </div>
+      <button class="close-button" id="closeAdmin" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <form id="adminUnlockForm" class="form-stack admin-gate">
+      <p>أدخل رمز الإدارة للمتابعة.</p>
+      <label>رمز الإدارة <input name="adminPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="current-password" required></label>
+      <p class="form-error" id="adminError" role="alert"></p>
+      <button class="primary-button" type="submit">دخول الإدارة</button>
+    </form>
+
+    <div class="admin-panel" id="adminPanel" hidden>
+      <div class="admin-layout">
+        <nav class="admin-nav" aria-label="قائمة إعدادات الإدارة">
+          <button class="admin-nav-button" type="button" data-admin-section="employees" aria-controls="admin-page-employees" aria-current="page">الموظفون والتقارير</button>
+          <button class="admin-nav-button" type="button" data-admin-section="password" aria-controls="admin-page-password">كلمة مرور الإدارة</button>
+          <button class="admin-nav-button" type="button" data-admin-section="appearance" aria-controls="admin-page-appearance">المظهر والشعار</button>
+          <button class="admin-nav-button" type="button" data-admin-section="backup" aria-controls="admin-page-backup">النسخ الاحتياطي</button>
+          <button class="admin-nav-button" type="button" data-admin-section="about" aria-controls="admin-page-about">حول التطبيق</button>
+        </nav>
+
+        <div class="admin-content">
+          <section class="admin-page" id="admin-page-employees" data-admin-page="employees" aria-labelledby="employeesPageTitle">
+            <div class="admin-page-heading">
+              <h3 id="employeesPageTitle">الموظفون والتقارير</h3>
+              <p>إدارة الموظفين ومراجعة الحضور وساعات العمل والرواتب.</p>
+            </div>
+            <section class="admin-section">
+              <h4>إضافة موظف</h4>
+              <form id="addStaffForm" class="staff-form">
+                <label>اسم الموظف <input name="name" type="text" maxlength="60" autocomplete="off" required></label>
+                <label>رمز الموظف (4–8 أرقام) <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="new-password" required></label>
+                <label>بداية المناوبة <input name="shiftStart" type="time" lang="en" required></label>
+                <label>نهاية المناوبة <input name="shiftEnd" type="time" lang="en" required></label>
+                <label>تاريخ بدء العمل <input name="startDate" type="date" lang="en" dir="ltr" required></label>
+                <label>الأجر لكل ساعة (IQD) <input name="hourlyRate" type="number" min="0.01" step="0.01" inputmode="decimal" lang="en" required></label>
+                <button class="primary-button" type="submit">إضافة الموظف</button>
+              </form>
+              <p class="form-hint">إذا كانت النهاية أبكر من البداية، تُحسب المناوبة على أنها تمتد إلى اليوم التالي. يبدأ احتساب الراتب من تاريخ بدء العمل وبحسب الأجر لكل ساعة.</p>
+              <p class="form-error" id="staffFormError" role="alert"></p>
+            </section>
+
+            <section class="admin-section">
+              <div class="section-title-row">
+                <h4>قائمة الموظفين</h4>
+                <span class="count-pill" id="staffCount">0</span>
+              </div>
+              <div class="staff-list" id="staffList"></div>
+              <p class="form-hint employee-delete-hint">يمكن حذف الموظف بعد تأكيد رمز الإدارة، مع الاحتفاظ بحركاته وصوره في التقارير.</p>
+            </section>
+
+            <section class="admin-section">
+              <div class="section-title-row report-heading">
+                <div>
+                  <h4>سجل الحضور والرواتب</h4>
+                  <p>اختر فترة وموظفاً لعرض الحركات وساعات العمل.</p>
+                </div>
+              </div>
+              <div class="report-filters">
+                <label>من تاريخ <input id="reportFrom" type="date" lang="en" dir="ltr" required></label>
+                <label>إلى تاريخ <input id="reportTo" type="date" lang="en" dir="ltr" required></label>
+                <label>الموظف
+                  <select id="reportEmployee">
+                    <option value="">كل الموظفين</option>
+                  </select>
+                </label>
+              </div>
+              <div id="reportSummary" class="report-summary"></div>
+              <h5 class="subsection-title">ملخص الرواتب للفترة</h5>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>الموظف</th><th>بدء العمل</th><th>الأجر/ساعة</th><th>الساعات المحتسبة</th><th>الراتب التقديري (IQD)</th></tr></thead>
+                  <tbody id="payrollRows"></tbody>
+                </table>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>الموظف</th><th>الحركة</th><th>التاريخ والوقت</th><th>الساعات في الفترة</th><th>المناوبة</th><th>التأخير / المغادرة المبكرة</th><th>الصورة</th></tr></thead>
+                  <tbody id="reportRows"></tbody>
+                </table>
+              </div>
+              <div class="report-export-actions">
+                <button class="secondary-button export-button" id="exportSelectedButton" type="button">تصدير CSV للموظف المحدد</button>
+                <button class="secondary-button export-button" id="exportAllButton" type="button">تصدير CSV منفصل لكل الموظفين</button>
+              </div>
+              <p class="form-hint">الفترة شاملة لتاريخ البداية والنهاية، ويُرشّح كل حضور وانصراف حسب تاريخه المحلي. لا يُحتسب الراتب قبل تاريخ بدء العمل. الصور محفوظة على الجهاز ولا تُرفق بملفات CSV.</p>
+            </section>
+          </section>
+
+          <section class="admin-page" id="admin-page-password" data-admin-page="password" aria-labelledby="passwordPageTitle" hidden>
+            <div class="admin-page-heading">
+              <h3 id="passwordPageTitle">كلمة مرور الإدارة</h3>
+              <p>غيّر رمز الإدارة بعد التحقق من الرمز الحالي.</p>
+            </div>
+            <section class="admin-section">
+              <form id="changeAdminPinForm" class="form-stack">
+                <label>رمز الإدارة الحالي <input name="oldPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="current-password" required></label>
+                <label>رمز الإدارة الجديد <input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="new-password" required></label>
+                <label>تأكيد الرمز الجديد <input name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="new-password" required></label>
+                <p class="form-hint">استخدم من 6 إلى 8 أرقام، واحفظ الرمز الجديد في مكان آمن.</p>
+                <p class="form-error" id="changeAdminPinError" role="alert"></p>
+                <button class="primary-button" type="submit">تغيير رمز الإدارة</button>
+              </form>
+            </section>
+          </section>
+
+          <section class="admin-page" id="admin-page-appearance" data-admin-page="appearance" aria-labelledby="appearancePageTitle" hidden>
+            <div class="admin-page-heading">
+              <h3 id="appearancePageTitle">المظهر والشعار</h3>
+              <p>خصّص لون التطبيق وشعار نشاطك التجاري.</p>
+            </div>
+            <section class="admin-section">
+              <form id="appearanceForm" class="form-stack">
+                <label>لون التطبيق <input id="themeColor" name="themeColor" type="color" value="#164f3c"></label>
+                <label>شعار النشاط التجاري <input id="businessLogoFile" name="businessLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                <img id="businessLogoPreview" class="business-logo-preview" alt="معاينة شعار النشاط" hidden>
+                <div class="appearance-actions">
+                  <button class="primary-button" type="submit">حفظ التخصيص</button>
+                  <button class="secondary-button" id="removeBusinessLogo" type="button">إزالة شعار النشاط</button>
+                </div>
+              </form>
+              <p class="form-error" id="appearanceError" role="alert"></p>
+            </section>
+          </section>
+
+          <section class="admin-page" id="admin-page-backup" data-admin-page="backup" aria-labelledby="backupPageTitle" hidden>
+            <div class="admin-page-heading">
+              <h3 id="backupPageTitle">النسخ الاحتياطي والاستعادة</h3>
+              <p>احفظ بيانات التطبيق في ملف مشفّر أو استعدها منه.</p>
+            </div>
+            <section class="admin-section">
+              <p class="form-hint">تشمل النسخة الموظفين وسجلات الحضور والصور والشعار والإعدادات. اختر كلمة مرور لا تقل عن 8 أحرف واحفظها؛ لا يمكن استعادة الملف دونها. في نافذة ملفات Android يمكنك اختيار Google Drive، ويتطلب ذلك اتصالاً بالإنترنت وتسجيل الدخول إلى Drive.</p>
+              <form id="backupForm" class="form-stack backup-create-form">
+                <label>كلمة مرور النسخة الاحتياطية (8 أحرف على الأقل) <input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+                <label>تأكيد كلمة المرور <input name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+                <p class="form-error" id="backupError" role="alert"></p>
+                <button class="primary-button" id="createBackupButton" type="submit">إنشاء نسخة احتياطية مشفّرة (.db)</button>
+              </form>
+              <form id="restoreForm" class="form-stack restore-form">
+                <h4>استعادة نسخة احتياطية</h4>
+                <label>ملف النسخة (.db) <input name="backupFile" id="backupFile" type="file" accept=".db,application/octet-stream"></label>
+                <label>كلمة مرور النسخة <input name="password" type="password" autocomplete="current-password" required></label>
+                <label>رمز الإدارة الحالي للتأكيد <input name="adminPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="current-password" required></label>
+                <p class="form-error" id="restoreError" role="alert"></p>
+                <button class="secondary-button" type="submit">استعادة النسخة من ملف أو Google Drive</button>
+              </form>
+            </section>
+          </section>
+
+          <section class="admin-page" id="admin-page-about" data-admin-page="about" aria-labelledby="aboutPageTitle" hidden>
+            <div class="admin-page-heading">
+              <h3 id="aboutPageTitle">حول التطبيق</h3>
+              <p>دوامي يساعدك على إدارة الحضور والانصراف من جهازك.</p>
+            </div>
+            <section class="admin-section about-card">
+              <div class="about-brand">
+                <img src="icon-192.png" alt="" width="56" height="56">
+                <div>
+                  <h4>دوامي | Dawami</h4>
+                  <p class="about-version">الإصدار 1.9</p>
+                </div>
+              </div>
+              <p>تطبيق حضور وانصراف يعمل محلياً دون الحاجة إلى الإنترنت. يسجل الموظفون دخولهم برمزهم الشخصي والتقاط صورة، بينما تساعدك أدوات الإدارة على تنظيم المناوبات ومراجعة التقارير والرواتب.</p>
+              <ul>
+                <li>تخزين الموظفين وسجلات الحضور والصور على الجهاز.</li>
+                <li>إدارة المناوبات وساعات العمل والرواتب التقديرية.</li>
+                <li>نسخ احتياطي مشفّر واستعادة البيانات عند الحاجة.</li>
+              </ul>
+              <div class="about-contact">
+                <p>تطوير أحمد حسن</p>
+                <a href="mailto:ahmed.h.shnien@gmail.com">ahmed.h.shnien@gmail.com</a>
+                <a href="tel:+9647811107204">+9647811107204</a>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog edit-dialog" id="editDialog" aria-labelledby="editTitle">
+    <div class="dialog-top">
+      <h2 id="editTitle">تعديل الموظف</h2>
+      <button class="close-button" id="closeEdit" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <form id="editStaffForm" class="form-stack">
+      <input name="staffId" type="hidden">
+      <label>اسم الموظف <input name="name" type="text" maxlength="60" required></label>
+      <label>رمز جديد (اتركه فارغاً دون تغيير) <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="new-password"></label>
+      <label>بداية المناوبة <input name="shiftStart" type="time" lang="en" required></label>
+      <label>نهاية المناوبة <input name="shiftEnd" type="time" lang="en" required></label>
+      <label>تاريخ بدء العمل <input name="startDate" type="date" lang="en" dir="ltr" required></label>
+      <label>الأجر لكل ساعة (IQD) <input name="hourlyRate" type="number" min="0.01" step="0.01" inputmode="decimal" lang="en" required></label>
+      <p class="form-hint">إذا كانت النهاية أبكر من البداية، تُحسب المناوبة على أنها تمتد إلى اليوم التالي.</p>
+      <p class="form-error" id="editError" role="alert"></p>
+      <button class="primary-button" type="submit">حفظ التعديلات</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog confirm-dialog" id="deleteStaffDialog" aria-labelledby="deleteStaffTitle">
+    <div class="dialog-top">
+      <h2 id="deleteStaffTitle">تأكيد حذف الموظف</h2>
+      <button class="close-button" id="closeDeleteStaff" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <form id="deleteStaffForm" class="form-stack">
+      <input name="staffId" type="hidden">
+      <p id="deleteStaffMessage" class="form-hint"></p>
+      <label>رمز الإدارة للتأكيد <input name="adminPin" type="password" inputmode="numeric" pattern="[0-9]{6,8}" minlength="6" maxlength="8" autocomplete="current-password" required></label>
+      <p class="form-error" id="deleteStaffError" role="alert"></p>
+      <button class="danger-button" type="submit">حذف الموظف مع الاحتفاظ بالسجلات</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog photo-dialog" id="photoDialog" aria-labelledby="photoTitle">
+    <div class="dialog-top">
+      <h2 id="photoTitle">صورة الحضور</h2>
+      <button class="close-button" id="closePhoto" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <img class="attendance-photo" id="attendancePhoto" alt="الصورة المرفقة بسجل الحضور">
+  </dialog>
+
+  <dialog class="dialog success-dialog" id="successDialog" role="alertdialog" aria-labelledby="successTitle" aria-describedby="successMessage">
+    <div class="success-mark" aria-hidden="true">✓</div>
+    <h2 id="successTitle">تمت العملية بنجاح</h2>
+    <p id="successMessage"></p>
+    <button class="primary-button" id="closeSuccessButton" type="button" autofocus>حسناً</button>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
