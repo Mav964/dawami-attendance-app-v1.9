@@ -27,7 +27,7 @@
 
 ```sh
 cd android-app
-ANDROID_HOME="$HOME/Android/Sdk" ANDROID_SDK_ROOT="$HOME/Android/Sdk" ./gradlew :app:assembleDebug
+ANDROID_HOME="$HOME/Android/Sdk" ANDROID_SDK_ROOT="$HOME/Android/Sdk" sh ./gradlew :app:assembleDebug
 ```
 
 ينتج الملف في `android-app/app/build/outputs/apk/debug/app-debug.apk`.
